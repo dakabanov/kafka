@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: kafka-ai-spring
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    admin:
+      fail-fast: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      retries: 10
+      properties:
+        max.block.ms: 60000
+    consumer:
+      group-id: ${KAFKA_GROUP_ID:internals-lab-group}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+app:
+  kafka:
+    topic: ${KAFKA_TOPIC:internals.events.3}
+    group-id: ${KAFKA_GROUP_ID:internals-lab-group}
+    partitions: ${KAFKA_TOPIC_PARTITIONS:3}
+    replication-factor: ${KAFKA_TOPIC_REPLICATION_FACTOR:1}

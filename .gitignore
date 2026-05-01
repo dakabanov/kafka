@@ -1,0 +1,6 @@
+.DS_Store
+target/
+src/spring-app/target/
+
+# Docker local state
+*.log
